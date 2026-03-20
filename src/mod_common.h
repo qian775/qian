@@ -5,8 +5,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
+#ifdef _WIN32
+#include <windows.h>
 #include <signal.h>
+#define sleep(seconds) Sleep((seconds) * 1000)
+#else
 #include <unistd.h>
+#include <signal.h>
+#endif
 
 #define WEATHER_MAX_CITY_LEN 64
 #define WEATHER_MAX_API_KEY_LEN 128

@@ -1,7 +1,13 @@
 #include "mod_log.h"
-#include <sys/stat.h>
 #include <stdio.h>
 #include <string.h>
+
+#ifdef _WIN32
+#include <direct.h>
+#define mkdir(path) _mkdir(path)
+#else
+#include <sys/stat.h>
+#endif
 
 void weather_sanitize_filename(char *filename) {
     char *p = filename;
@@ -21,13 +27,23 @@ int weather_log_write(const WeatherData *weather, const char *output_dir) {
         return -1;
     }
     
-    struct stat st = {0};
-    if (stat(output_dir, &st) == -1) {
+#ifdef _WIN32
+    DWORD attrib = GetFileAttributesA(output_dir);
+    if (attrib == INVALID_FILE_ATTRIBUTES) {
         if (mkdir(output_dir) != 0) {
             fprintf(stderr, "错误: 无法创建输出目录 %s\n", output_dir);
             return -1;
         }
     }
+#else
+    struct stat st = {0};
+    if (stat(output_dir, &st) == -1) {
+        if (mkdir(output_dir, 0755) != 0) {
+            fprintf(stderr, "错误: 无法创建输出目录 %s\n", output_dir);
+            return -1;
+        }
+    }
+#endif
     
     char safe_city[WEATHER_MAX_CITY_LEN];
     strncpy(safe_city, weather->city, sizeof(safe_city) - 1);

@@ -21,8 +21,12 @@ int main(void) {
         fclose(legacy_file);
     }
     
+#ifdef _WIN32
+    signal(SIGINT, weather_signal_handler);
+#else
     signal(SIGINT, weather_signal_handler);
     signal(SIGTERM, weather_signal_handler);
+#endif
     
     WeatherConfig config;
     if (weather_config_load("./config/config.yaml", &config) != 0) {
