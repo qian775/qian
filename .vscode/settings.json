@@ -1,0 +1,15 @@
+{
+    "files.associations": {
+        "*.h": "c"
+    },
+    "C_Cpp.default.compilerPath": "gcc",
+    "C_Cpp.default.intelliSenseMode": "gcc-x64",
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/src",
+        "${workspaceFolder}/config"
+    ],
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit"
+    }
+}
